@@ -1,8 +1,6 @@
 # WSK Cats full-stack demo app
 
-monorepo-malli demonstroi clientin ja serverin kehitystä ja käyttöönottoa yhden yhteisen repositorion taktiikalla.
-
-Muut palvelinesimerkit löytyvät tämän repon eri haaroista (branch).
+Repo sisältää yksinkertaisen node/express-taustapalvelun (API) ja sitä käyttävän react-web-selainsovelluksen (client).  Monorepo-malli demonstroi clientin ja serverin kehitystä ja käyttöönottoa yhden yhteisen repositorion taktiikalla.
 
 Kansiorakenne tässä esimerkissä on yksinkertaistettuna seuraavan kaltainen:
 
