@@ -1,0 +1,108 @@
+# api http test requests for VSCode
+@apiUrl = http://127.0.0.1:3000/api/v1
+
+
+### get cats
+GET {{apiUrl}}/cats
+Authorization: Bearer {{login.response.body.token}}
+
+### get cat by id
+GET {{apiUrl}}/cats/53
+
+### get cat by id (FAIL: not found)
+GET {{apiUrl}}/cats/98
+
+
+### post cat WITH IMAGE
+POST http://127.0.0.1:3000/api/v1/cats HTTP/1.1
+Content-Type: multipart/form-data; boundary=MyBoundary
+Authorization: Bearer {{login.response.body.token}}
+
+--MyBoundary
+Content-Disposition: form-data; name="cat_name"
+
+Kisumisu
+--MyBoundary
+Content-Disposition: form-data; name="weight"
+
+4
+--MyBoundary
+Content-Disposition: form-data; name="birthdate"
+
+2022-10-08
+--MyBoundary
+Content-Disposition: form-data; name="image"; filename="cat.png"
+Content-Type: image/png
+
+< ./test-cat.png
+--MyBoundary--
+
+### post cat MISSING FILE for error testing
+POST http://127.0.0.1:3000/api/v1/cats HTTP/1.1
+Content-Type: multipart/form-data; boundary=MyBoundary
+Authorization: Bearer {{login.response.body.token}}
+
+--MyBoundary
+Content-Disposition: form-data; name="cat_name"
+
+Dogi
+--MyBoundary
+Content-Disposition: form-data; name="weight"
+
+4
+--MyBoundary
+Content-Disposition: form-data; name="birthdate"
+
+2022-10-08
+
+--MyBoundary--
+
+### edit existing cat
+PUT {{apiUrl}}/cats/48
+Content-Type: application/json
+
+{
+    "weight": 6,
+    "cat_name": "Uusi nimi"
+}
+
+### delete cat by id
+DELETE {{apiUrl}}/cats/48
+
+
+## /users resource
+
+### Register new user
+POST {{apiUrl}}/users
+Content-Type: application/json
+
+{
+    "name": "matt12344",
+    "username": "matti1234",
+    "email": "matti1234@example.com",
+    "password": "salainenon"
+}
+
+
+## /auth resource
+
+### User login
+# @name login
+POST {{apiUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "matti",
+    "password": "salakala"
+}
+
+### Get my user info
+GET http://localhost:3000/api/v1/auth/me
+Authorization: Bearer {{login.response.body.token}}
+
+### delete cat by id
+DELETE {{apiUrl}}/cats/60
+Authorization: Bearer {{login.response.body.token}}
+
+### Olematon reitti
+GET http://localhost:3000/ei-ole-olemassa
