@@ -77,9 +77,9 @@ POST {{apiUrl}}/users
 Content-Type: application/json
 
 {
-    "name": "matt12344",
-    "username": "matti1234",
-    "email": "matti1234@example.com",
+    "name": "matti x12",
+    "username": "matxx",
+    "email": "matxx@example.com",
     "password": "salainenon"
 }
 

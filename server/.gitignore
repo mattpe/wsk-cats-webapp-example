@@ -3,8 +3,10 @@ node_modules/
 .idea
 .DS_Store
 .env
-
+# docs are generated with script
+docs/
 # ignore content of uploads folder
 uploads/*
 # except one (empty) file to have the folder in version control
 !uploads/.gitkeep
+

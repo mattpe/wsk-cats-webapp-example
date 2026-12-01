@@ -5,6 +5,9 @@ import authRouter from './routes/auth-router.js';
 
 const router = express.Router();
 
+// serve api documentation
+router.use('/', express.static('docs'));
+
 // bind base url for all subroutes to resource specific routers
 router.use('/cats', catRouter);
 router.use('/users', userRouter);

@@ -12,12 +12,15 @@ app.use(cors());
 // needed for reading request body in JSON format
 app.use(express.json());
 
+// serve static files (client & uploaded images folders)
 app.use(express.static('public'));
 app.use('/images', express.static('uploads'));
 
 // custom middleware for whole app
 app.use(requestTime);
 app.use(logRequest);
+
+
 
 // Ohjataan kaikki /api/v1/-alkuiset pyynnöt apin router middlewarelle (api/index.js)
 app.use('/api/v1', router);

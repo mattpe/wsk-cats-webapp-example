@@ -29,7 +29,7 @@ const postLogin = async (req, res) => {
   const token = jwt.sign(userWithNoPassword, process.env.JWT_SECRET, {
     expiresIn: '24h', // TODO: token expiration time, e.g. 24 hours, can be configured in .env too
   });
-  res.json({user: userWithNoPassword, token});
+  res.json({message: 'Logged in successfully.', user: userWithNoPassword, token});
 };
 
 const getMe = async (req, res) => {

@@ -6,7 +6,7 @@ const postUser = async (req, res) => {
   const result = await addUser(req.body);
   if (result) {
     res.status(201);
-    res.json({message: 'New user added.', result});
+    res.json({message: 'New user added.', user_id: result.user_id});
   } else {
     res.sendStatus(400);
   }
