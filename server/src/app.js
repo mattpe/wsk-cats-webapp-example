@@ -20,8 +20,10 @@ app.use('/images', express.static('uploads'));
 app.use(requestTime);
 app.use(logRequest);
 
-
-
+// Redirect /api to /api/v1 docs
+app.get('/api', (req, res) => {
+    res.redirect('/api/v1');
+});
 // Ohjataan kaikki /api/v1/-alkuiset pyynnöt apin router middlewarelle (api/index.js)
 app.use('/api/v1', router);
 

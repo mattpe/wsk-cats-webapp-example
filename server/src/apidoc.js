@@ -49,3 +49,16 @@
  *       }
  *     }
  */
+
+/**
+ * @apiDefine NotFoundError
+ * @apiError NotFoundError Resource not found.
+ * @apiErrorExample Error-Response:
+ *     HTTP/1.1 404 Not Found
+ *     {
+ *       "error": {
+ *         "message": "Not found /resource",
+ *         "status": 404
+ *       }
+ *     }
+ */
