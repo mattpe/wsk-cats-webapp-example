@@ -22,3 +22,10 @@
  // returns promises, which is used with async/await syntax
  const promisePool = pool.promise();
  export default promisePool;
+
+ // function to close pool
+ const closePool = async () => {
+   await promisePool.end();
+ };
+
+ export {closePool};
