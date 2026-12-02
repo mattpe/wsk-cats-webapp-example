@@ -30,7 +30,7 @@ const addUser = async (user) => {
                VALUES (?, ?, ?, ?)`;
   const params = [name, username, email, password];
   const [result] = await promisePool.execute(sql, params);
-  console.log('insert query result', result);
+  // console.log('insert query result', result);
   if (result.affectedRows === 0) {
     return false;
   }
@@ -40,7 +40,7 @@ const addUser = async (user) => {
 const removeUser = async (userId) => {
   const sql = `DELETE FROM wsk_users WHERE user_id = ?`;
   const [result] = await promisePool.execute(sql, [userId]);
-  console.log('delete query result', result);
+  //console.log('delete query result', result);
   if (result.affectedRows === 0) {
     return false;
   }

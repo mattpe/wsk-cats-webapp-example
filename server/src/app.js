@@ -1,7 +1,5 @@
 import express from 'express';
 import router from './api/index.js';
-const hostname = '127.0.0.1';
-const port = 3000;
 const app = express();
 import requestTime from './middlewares/request-time.js';
 import cors from 'cors';
@@ -32,6 +30,5 @@ app.use(notFoundHandler);
 // Add error handler middleware as the last middleware in the chain
 app.use(errorHandler);
 
-app.listen(port, hostname, () => {
-  console.log(`Server running at http://${hostname}:${port}/`);
-});
+// app is exported for testing purposes, server is started in server.js
+export default app;

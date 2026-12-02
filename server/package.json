@@ -7,10 +7,10 @@
   "license": "ISC",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon src/app.js",
-    "start": "node src/app.js",
-    "production": "pm2 delete cats-app; pm2 start src/app.js --name cats-app",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "production": "pm2 delete cats-app; pm2 start src/server.js --name cats-app",
     "docs": "apidoc -i src/ -o docs/"
   },
   "apidoc": {
@@ -37,6 +37,8 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
-    "nodemon": "^3.1.14"
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
   }
 }
