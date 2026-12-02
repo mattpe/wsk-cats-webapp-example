@@ -37,4 +37,14 @@ const addUser = async (user) => {
   return {user_id: result.insertId};
 };
 
-export {findUserByUsername, findUserByEmail, findUserById, addUser};
+const removeUser = async (userId) => {
+  const sql = `DELETE FROM wsk_users WHERE user_id = ?`;
+  const [result] = await promisePool.execute(sql, [userId]);
+  console.log('delete query result', result);
+  if (result.affectedRows === 0) {
+    return false;
+  }
+  return true;
+};
+
+export {findUserByUsername, findUserByEmail, findUserById, addUser, removeUser};

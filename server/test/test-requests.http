@@ -58,16 +58,20 @@ Content-Disposition: form-data; name="birthdate"
 --MyBoundary--
 
 ### edit existing cat
-PUT {{apiUrl}}/cats/48
+PUT {{apiUrl}}/cats/51
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
 
 {
     "weight": 6,
-    "cat_name": "Uusi nimi"
+    "cat_name": "Uusi nimi",
+    "birthdate": "2022-10-08"
 }
 
 ### delete cat by id
-DELETE {{apiUrl}}/cats/48
+DELETE {{apiUrl}}/cats/52
+Authorization: Bearer {{login.response.body.token}}
+
 
 
 ## /users resource
@@ -77,12 +81,15 @@ POST {{apiUrl}}/users
 Content-Type: application/json
 
 {
-    "name": "matti x12",
-    "username": "matxx",
-    "email": "matxx@example.com",
-    "password": "salainenon"
+    "name": "jane doe",
+    "username": "jane",
+    "email": "jane@example.com",
+    "password": "secret"
 }
 
+### delete user by id
+DELETE {{apiUrl}}/users/38
+Authorization: Bearer {{login.response.body.token}}
 
 ## /auth resource
 
@@ -92,17 +99,11 @@ POST {{apiUrl}}/auth/login
 Content-Type: application/json
 
 {
-    "username": "matti",
-    "password": "salakala"
+    "username": "jane",
+    "password": "secret"
 }
 
 ### Get my user info
 GET http://localhost:3000/api/v1/auth/me
 Authorization: Bearer {{login.response.body.token}}
 
-### delete cat by id
-DELETE {{apiUrl}}/cats/60
-Authorization: Bearer {{login.response.body.token}}
-
-### Olematon reitti
-GET http://localhost:3000/ei-ole-olemassa

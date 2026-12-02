@@ -1,15 +1,16 @@
 import express from 'express';
-import {postUser} from '../controllers/user-controller.js';
+import {deleteUser, postUser} from '../controllers/user-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
-import {body} from 'express-validator';
+import {body, param} from 'express-validator';
 import {findUserByEmail} from '../models/user-model.js';
+import {authenticateToken} from '../../middlewares/authentication.js';
 
 const userRouter = express.Router();
 
 userRouter
   .route('/')
   /**
-   * @api {post} /user/ Registration
+   * @api {post} /users/ Registration
    * @apiVersion 1.0.0
    * @apiName PostRegister
    * @apiGroup User
@@ -69,5 +70,30 @@ userRouter
     validationErrors,
     postUser
   );
+userRouter
+  .route('/:id')
+  /**
+   * @api {delete} /users/:id Delete user by id
+   * @apiVersion 1.0.0
+   * @apiName DeleteUserById
+   * @apiGroup User
+   * @apiPermission token
+   *
+   * @apiDescription Delete user by id. User can delete only their own account, unless the user is an admin.
+   *
+   * @apiParam {Number} userId User unique ID.
+   *
+   * @apiSuccess (Success 200 OK) {String} message Success message.
+   * @apiSuccessExample Success-Response:
+   * HTTP/1.1 200 OK
+   * {
+   *   "message": "User deleted."
+   * }
+   *
+   * @apiUse BadRequestError
+   * @apiUse NotFoundError
+   * @apiUse ForbiddenError
+   */
+  .delete(authenticateToken, param('id').isInt(), validationErrors, deleteUser);
 
 export default userRouter;

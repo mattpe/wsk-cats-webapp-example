@@ -28,7 +28,7 @@ const findCatById = async (id) => {
   return rows[0];
 };
 
-const findCatByUserId = async (userId) => {
+const findCatsByUserId = async (userId) => {
   const [rows] = await promisePool.execute(
     'SELECT * FROM wsk_cats WHERE owner = ?',
     [userId]
@@ -91,5 +91,5 @@ export {
   addCat,
   modifyCat,
   removeCat,
-  findCatByUserId,
+  findCatsByUserId,
 };

@@ -1,6 +1,8 @@
+import {unlink} from 'node:fs';
 import {
   addCat,
   findCatById,
+  findCatsByUserId,
   listAllCats,
   modifyCat,
   removeCat,
@@ -39,7 +41,20 @@ const getCatById = async (req, res) => {
 };
 
 const getCatsByUserId = async (req, res) => {
-  // TODO: implement, use findCatsByUserId() model and add route to user router, and api test to tests
+  const userId = req.params.userId;
+  const cats = await findCatsByUserId(userId);
+  if (!cats || cats.length === 0) {
+    return res.status(404).json({message: 'Cats not found for the user.'});
+  }
+  // add path to filenames before sending response
+  res.json(
+    cats.map((cat) => {
+      return {
+        ...cat,
+        filename: `/images/${cat.filename}`,
+      };
+    })
+  );
 };
 
 const postCat = async (req, res, next) => {
@@ -50,9 +65,9 @@ const postCat = async (req, res, next) => {
     return next(error);
   }
 
-  console.log('request', req.body);
-  console.log(req.file);
-  console.log(req.file.filename);
+  // console.log('request', req.body);
+  // console.log(req.file);
+  // console.log(req.file.filename);
   req.body.filename = req.file.filename;
   req.body.owner = res.locals.user.user_id;
 
@@ -66,10 +81,18 @@ const postCat = async (req, res, next) => {
 const deleteCat = async (req, res) => {
   const id = Number(req.params.id);
   const user = res.locals.user;
-  console.log('user', user);
-
-  const result = await removeCat(id, user);
-  if (result) {
+  const cat = await findCatById(id);
+  //console.log('cat', cat);
+  if ((cat && cat.owner_id === user.user_id) || user.role === 'admin') {
+    // remove cat from database and delete the file from uploads folder
+    await removeCat(id, user);
+    unlink(`uploads/${cat.filename}`, (err) => {
+      if (err) {
+        console.error(`Error deleting file uploads/${cat.filename}:`, err);
+      } else {
+        console.log(`File uploads/${cat.filename} was deleted`);
+      }
+    });
     res.json({message: 'Cat removed!'});
   } else {
     res.status(404).json({error: 404, message: 'Not found.'});
