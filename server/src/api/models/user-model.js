@@ -30,7 +30,7 @@ const addUser = async (user) => {
                VALUES (?, ?, ?, ?)`;
   const params = [name, username, email, password];
   const [result] = await promisePool.execute(sql, params);
-  console.log('insert query result', result);
+  //console.log('insert query result', result);
   if (result.affectedRows === 0) {
     return false;
   }
