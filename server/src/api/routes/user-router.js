@@ -2,7 +2,7 @@ import express from 'express';
 import {deleteUser, postUser} from '../controllers/user-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 import {body, param} from 'express-validator';
-import {findUserByEmail} from '../models/user-model.js';
+import {findUserByEmail, findUserByUsername} from '../models/user-model.js';
 import {authenticateToken} from '../../middlewares/authentication.js';
 
 const userRouter = express.Router();
@@ -47,25 +47,32 @@ userRouter
       .isAlphanumeric()
       .withMessage('must be alphanumeric')
       .isLength({min: 3, max: 200})
-      .withMessage('must at least 3 chars long'),
+      .withMessage('must at least 3 chars long')
+      .custom(async (usernmame) => {
+        // Check if username already in use
+        const user = await findUserByUsername(usernmame);
+        if (user) {
+          throw new Error('Username already in use');
+        }
+      })
+      .withMessage('username already taken'),
     body('email')
       .trim()
       .notEmpty()
       .withMessage('required')
       .isEmail()
       .withMessage('must be valid email address')
-      .custom((email) => {
+      .custom(async (email) => {
         // Check if email already in use
-        const user = findUserByEmail(email);
-        if (!user.email) {
-          return true;
+        const user = await findUserByEmail(email);
+        if (user) {
+          throw new Error('E-mail already in use');
         }
       })
       .withMessage('email address already taken'),
-    // TODO: add validators for all fields here
     body('password')
       .trim()
-      .isLength({min: 5})
+      .isLength({min: 5}) // should much longer in real world production, but for testing purposes we can use shorter passwords
       .withMessage('must be at least 5 chars long'),
     validationErrors,
     postUser

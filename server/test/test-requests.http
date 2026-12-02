@@ -82,8 +82,8 @@ Content-Type: application/json
 
 {
     "name": "jane doe",
-    "username": "jane",
-    "email": "jane@example.com",
+    "username": "janed",
+    "email": "janed@example.com",
     "password": "secret"
 }
 
