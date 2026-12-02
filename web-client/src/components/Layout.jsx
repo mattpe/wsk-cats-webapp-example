@@ -14,7 +14,6 @@ const Layout = () => {
       <header>
         <h1>Cats web app (React)</h1>
         <nav>
-          <div>Hei {user?.username ?? 'vierailija'}!</div>
           <ul>
             <li>
               <Link to="/">Home</Link>
@@ -37,6 +36,7 @@ const Layout = () => {
         </nav>
       </header>
       <main>
+        <p>Hi {user?.username ?? 'visitor'}!</p>
         <Outlet />
       </main>
       <footer>

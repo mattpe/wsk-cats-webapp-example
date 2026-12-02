@@ -1,4 +1,6 @@
 import {useLocation, useNavigate} from 'react-router';
+import {useUserContext} from '../hooks/conxtextHooks';
+import {useCats} from '../hooks/apiHooks';
 
 const Single = () => {
   const location = useLocation();
@@ -6,6 +8,8 @@ const Single = () => {
   //console.log('Location', location);
   //console.log('Location state', location.state);
   const navigate = useNavigate();
+  const {user} = useUserContext();
+  const {deleteCat} = useCats();
 
   return (
     <>
@@ -19,7 +23,27 @@ const Single = () => {
         alt={item.cat_name}
       />
       <p>Weight: {item.weight}</p>
-      <h4>Owner: {item.ownername}</h4>
+      <p>Owner: {item.ownername}</p>
+      <p>Birthdate: {new Date(item.birthdate).toLocaleDateString('fi-FI')}</p>
+      {item.owner_id === user.user_id && (
+        <div>
+          <p>I'm the owner so I can delete it!</p>
+          <button
+            onClick={async () => {
+              const confirmation = confirm('Are you sure you want to delete this cat?');
+              if (!confirmation) {
+                return;
+              }
+              const token = localStorage.getItem('token');
+              const result = await deleteCat(item.cat_id, token);
+              console.log('deleteCat result', result);
+              navigate(-1);
+            }}
+          >
+            Delete
+          </button>
+        </div>
+      )}
       <button onClick={() => navigate(-1)}>Go back</button>
     </>
   );

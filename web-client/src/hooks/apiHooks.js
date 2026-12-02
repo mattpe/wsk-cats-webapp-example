@@ -38,7 +38,17 @@ const useCats = () => {
     return result;
   };
 
-  return {catsArray, postCat};
+  const deleteCat = async (catId, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+    return await fetchData(CATS_API + '/cats/' + catId, fetchOptions);
+  };
+
+  return {catsArray, postCat, deleteCat};
 };
 
 /**
