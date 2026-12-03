@@ -30,6 +30,8 @@ describe('Test User endpoints', () => {
       expect(res.statusCode).toEqual(201);
       expect(res.body).toHaveProperty('message');
       expect(res.body.user_id).toBeDefined();
+      userId = res.body.user_id; // Store the created user's ID for later tests
+      console.log('Created user ID:', userId); // Log the created user ID
     });
   });
 });
@@ -62,8 +64,6 @@ describe('Test Authentication endpoints', () => {
       expect(res.statusCode).toEqual(200);
       expect(res.body).toHaveProperty('user');
       expect(res.body.user.user_id).toBeDefined();
-      userId = res.body.user.user_id; // Store the created user's ID for later tests
-      console.log('Created user ID:', userId); // Log the created user ID
     });
   });
 });
@@ -81,7 +81,6 @@ describe('Test Cats endpoints', () => {
         .field('birthdate', '2020-01-02')
         .field('description', 'Some Description')
         .attach('image', import.meta.dirname + '/test-cat.png');
-      //.attach('image', path.resolve(__dirname, '../../images/dish.jpg'));
       expect(res.statusCode).toEqual(201);
       expect(res.body).toHaveProperty('message');
       expect(res.body.cat_id).toBeDefined();
