@@ -13,8 +13,6 @@ Kansiorakenne tässä esimerkissä on yksinkertaistettuna seuraavan kaltainen:
 │   ├── package.json
 │   ├── public # folder for built web client
 │   └── src
-├── test
-│   ├── # e2e tests
 ├── package.json
 └── README.md # this file
 ``` 
@@ -28,6 +26,8 @@ Pääkansion `package.json`:ssa määritellään skriptit ja riippuvuudet, joill
 - `deploy`-skripti ajaa `build-client`-skriptin, asentaa serverin riippuvuudet tuotantoversiona ja käynnistää serverin pm2:lla käyttäen serverin package.jsonissa määriteltyä `production`-skriptiä.
 
 ## Käyttöönotto palvelimella
+
+Ohjeet toimivat aiempien ohjeiden mukaisesti konffatulla linux-palvelimella.
 
 1. Ota ssh-yhteys palvelimeen ja varmista, että palvelimella on asennettuna Node.js, npm, pm2, MariaDB ja Apache kurssin ohjeiden mukaisesti.
 1. Kloonaa repository palvelimelle: `git clone <repository-url> && cd <repository-folder>` ja valitse oikea haara (branch) `git checkout monorepo`.
